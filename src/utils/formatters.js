@@ -1,7 +1,14 @@
-export function formatPrice(value) {
+export function formatPrice(value, currency = 'RUB', usdToRubRate = 100) {
   const num = Number(value);
   if (Number.isNaN(num)) return '—';
-  return num === 0 ? 'Бесплатно' : `$${num.toFixed(2)}`;
+  if (num === 0) return 'Бесплатно';
+
+  if (currency === 'RUB') {
+    const rubles = Math.round(num * usdToRubRate);
+    return `${rubles.toLocaleString('ru-RU')} ₽`;
+  }
+
+  return `$${num.toFixed(2)}`;
 }
 
 export function formatUnixDate(unixSeconds) {
@@ -20,4 +27,11 @@ export function getStoreIconUrl(relativePath) {
 
 export function getDealRedirectUrl(dealID) {
   return `https://www.cheapshark.com/redirect?dealID=${dealID}`;
+}
+
+export function getGameCoverUrl(deal) {
+  if (deal?.steamAppID) {
+    return `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${deal.steamAppID}/header.jpg`;
+  }
+  return deal?.thumb || '';
 }
